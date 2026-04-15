@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Store</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/login">Login</a>
+    <a href="/register">Register</a>
+    <a href="/cart">Cart</a>
+</nav>
+
+<div class="container">
+
+<h1>📚 Online Book Store</h1>
+
+<form method="POST" action="/search">
+    <input type="text" name="query" placeholder="Search book">
+    <button>Search</button>
+</form>
+
+<form method="POST" action="/add">
+    <input name="name" placeholder="Book Name" required>
+    <input name="author" placeholder="Author" required>
+    <input name="price" placeholder="Price" required>
+    <button>Add Book</button>
+</form>
+
+<h2>Books</h2>
+
+<ul>
+{% for book in books %}
+    <li>
+        {{book[1]}} - {{book[2]}} - ₹{{book[3]}}
+        <a href="/add_to_cart/{{book[0]}}">Add to Cart</a>
+    </li>
+{% endfor %}
+</ul>
+
+</div>
+
+</body>
+</html>
